@@ -31,7 +31,10 @@ jobs:
           cp docs/QUICKSTART.md LICENSE "$OUT/"
           cp docs/excluded_apps.example.txt "$OUT/excluded_apps.txt.example"
           (cd dist && zip -r "WindowsUpdater-${V}.zip" WindowsUpdater)
-          sed "s/<version>/${V}/g" .github/release-notes.md > dist/notes.md
+          # This version's section from CHANGELOG.md (without its heading) goes into the notes
+          awk -v v="## ${V}" 'index($0, v) == 1 {f=1; next} /^## / {f=0} f' CHANGELOG.md > dist/changes.md
+          awk 'FNR==NR {c = c $0 "\n"; next} /^<changes>$/ {printf "%s", c; next} {print}' dist/changes.md .github/release-notes.md \
+            | sed "s/<version>/${V}/g" > dist/notes.md
 
       - name: Publish release
         env:
@@ -42,7 +45,11 @@ jobs:
           case "$V" in *-*) PRE="--prerelease" ;; esac
           if gh release view "$V" >/dev/null 2>&1; then
             gh release upload "$V" "dist/WindowsUpdater-${V}.zip" --clobber
-            gh release edit "$V" --title "WindowsUpdater ${V}" --notes-file dist/notes.md $PRE
+            # Keep notes someone wrote on GitHub; fill in ours only if the release has none
+            if [ -z "$(gh release view "$V" --json body --jq .body)" ]; then
+              gh release edit "$V" --notes-file dist/notes.md
+            fi
+            gh release edit "$V" --title "WindowsUpdater ${V}" $PRE
           else
             gh release create "$V" "dist/WindowsUpdater-${V}.zip" --title "WindowsUpdater ${V}" --notes-file dist/notes.md $PRE
           fi

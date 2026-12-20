@@ -1,0 +1,12 @@
+# WindowsUpdater - which programs belong to which app (optional)
+#
+# Usually not needed: WindowsUpdater finds an app's programs by its install folder.
+# Add a line here only if an app is NOT recognised as "open".
+#
+# Format:   winget-ID = program1, program2
+#           (".exe" is optional, "*" works as a wildcard in the ID)
+#
+# Examples (remove the "#" to use them):
+# Google.Chrome    = chrome
+# Mozilla.Firefox* = firefox
+# Notepad++.Notepad++ = notepad++

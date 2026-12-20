@@ -1,9 +1,16 @@
-# Builds the download ZIP and publishes a GitHub release whenever a version tag (e.g. v0.1.0-beta) is pushed.
+# Builds the download ZIP and attaches it to the GitHub release of a version (e.g. v0.1.0-beta).
+# Works both ways: when a release is published on GitHub (Releases -> Draft a new release),
+# or when a version tag is pushed. If the release already exists, the ZIP and notes are added to it.
 name: Release
 
 on:
   push:
     tags: ['v*']
+  release:
+    types: [published]
+
+concurrency:
+  group: release-${{ github.ref_name }}
 
 permissions:
   contents: write
@@ -33,4 +40,9 @@ jobs:
           V="${GITHUB_REF_NAME}"
           PRE=""
           case "$V" in *-*) PRE="--prerelease" ;; esac
-          gh release create "$V" "dist/WindowsUpdater-${V}.zip" --title "WindowsUpdater ${V}" --notes-file dist/notes.md $PRE
+          if gh release view "$V" >/dev/null 2>&1; then
+            gh release upload "$V" "dist/WindowsUpdater-${V}.zip" --clobber
+            gh release edit "$V" --title "WindowsUpdater ${V}" --notes-file dist/notes.md $PRE
+          else
+            gh release create "$V" "dist/WindowsUpdater-${V}.zip" --title "WindowsUpdater ${V}" --notes-file dist/notes.md $PRE
+          fi

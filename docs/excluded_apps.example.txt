@@ -1,0 +1,11 @@
+# Blocklist: apps that must NEVER be updated automatically
+# Rename this file to "excluded_apps.txt" and put it next to WAU.msi before installing.
+# One winget ID per line, * works as a wildcard. Find IDs with:  winget list
+#
+# Blocklist: Apps, die NIE automatisch aktualisiert werden sollen
+# Datei in "excluded_apps.txt" umbenennen und vor der Installation neben die WAU.msi legen.
+# Eine winget-ID pro Zeile, * als Platzhalter. IDs findet man mit:  winget list
+#
+# Example / Beispiel:
+# Adobe.Acrobat.Reader.64-bit
+# Contoso.SpecialSoftware*

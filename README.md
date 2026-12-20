@@ -2,6 +2,11 @@
 
 *Deutsche Fassung: [README.de.md](README.de.md)*
 
+> ⚠️ **Beta – for testing only.** WindowsUpdater is new and not yet widely tested. Please try it in a VM or test environment before using it on real PCs. **No warranty** – use at your own risk (see [LICENSE](LICENSE)).
+> **Feedback is very welcome!** Found a bug or have an idea? → [Open an issue](https://github.com/KopfscheuBasti/WindowsUpdater/issues/new/choose)
+>
+> **Download:** see [Releases](https://github.com/KopfscheuBasti/WindowsUpdater/releases) (quick start included).
+
 Keeps the apps on Windows PCs up to date, **silently and without getting in people's way**.
 
 WindowsUpdater is built on [Winget-AutoUpdate (WAU)](https://github.com/Romanitho/Winget-AutoUpdate), an open-source tool that updates apps through Microsoft's `winget` in the background. WindowsUpdater adds the parts that make it friendly for people at work:

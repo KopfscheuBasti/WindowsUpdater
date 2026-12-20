@@ -1,0 +1,15 @@
+name: Feedback / Idea – Feedback / Idee
+description: Ideas, wishes, praise or criticism / Ideen, Wünsche, Lob oder Kritik
+labels: [feedback]
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback / Dein Feedback
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup (optional) / Deine Umgebung (optional)
+      description: e.g. number of PCs, Intune/baramundi, ... / z. B. Anzahl PCs, Intune/baramundi, ...

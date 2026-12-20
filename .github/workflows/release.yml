@@ -1,0 +1,36 @@
+# Builds the download ZIP and publishes a GitHub release whenever a version tag (e.g. v0.1.0-beta) is pushed.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ZIP
+        run: |
+          set -e
+          V="${GITHUB_REF_NAME}"
+          OUT="dist/WindowsUpdater"
+          mkdir -p "$OUT/Mods"
+          cp Extensions/Mods/* "$OUT/Mods/"
+          cp docs/QUICKSTART.md LICENSE "$OUT/"
+          cp docs/excluded_apps.example.txt "$OUT/excluded_apps.txt.example"
+          (cd dist && zip -r "WindowsUpdater-${V}.zip" WindowsUpdater)
+          sed "s/<version>/${V}/g" .github/release-notes.md > dist/notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME}"
+          PRE=""
+          case "$V" in *-*) PRE="--prerelease" ;; esac
+          gh release create "$V" "dist/WindowsUpdater-${V}.zip" --title "WindowsUpdater ${V}" --notes-file dist/notes.md $PRE
